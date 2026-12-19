@@ -15,7 +15,7 @@ button{font:inherit;font-weight:700;min-height:48px;padding:8px 18px;border:3px 
 <p id="me"></p><button id="tog"></button>
 <p>기기와 브라우저 기준이라 한 사람이 휴대폰과 PC로 오면 2명으로 세요. 이 주소를 아는 사람은 누구나 볼 수 있어요.</p>
 </main><script src="stat.js"></script><script>
-const $=id=>document.getElementById(id),NAMES={smash:"다 박살내기",stock:"어깨 걸어~",fling:"코롱이 던지기",merge:"코롱이 합치기",sneak:"몰래 딴짓하기",fat:"뚱뚱 코롱이",tower:"코롱이 탑 쌓기",run:"명품 오픈런"};
+const $=id=>document.getElementById(id),NAMES={smash:"다 박살내기",stock:"어깨 걸어~",fling:"코롱이 던지기",merge:"코롱이 합치기",sneak:"몰래 딴짓하기",fat:"뚱뚱 코롱이",tower:"코롱이 탑 쌓기",run:"명품 오픈런",race:"투자법 달리기",house:"코롱이 임장"};
 // 아직 한 번도 안 센 항목은 404로 온다. 그 밖의 실패는 0이 아니라 "못 읽음"
 const get=async k=>{try{const r=await fetch(`${STAT}get/${NS}/${k}`,{cache:"no-store"});if(r.status===404)return 0;if(!r.ok)return null;return(await r.json()).value}catch{return null}};
 const show=v=>v===null?"못 읽음":v.toLocaleString("ko-KR"),rows=(id,a)=>$(id).replaceChildren(...a.map(x=>{const r=document.createElement("tr");for(const t of x){const c=document.createElement("td");c.textContent=t;r.append(c)}return r}));

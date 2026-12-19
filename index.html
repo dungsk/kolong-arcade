@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코롱 오락실</title>
-<meta name="description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 8개">
-<meta property="og:title" content="코롱 오락실"><meta property="og:description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 8개"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-arcade/"><meta property="og:image" content="https://dungsk.github.io/kolong-arcade/og.png">
+<meta name="description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 10개">
+<meta property="og:title" content="코롱 오락실"><meta property="og:description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 10개"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-arcade/"><meta property="og:image" content="https://dungsk.github.io/kolong-arcade/og.png">
 <link rel="icon" href="head.webp">
-<meta name="claude:search" content="하얀 강아지 코롱이가 나오는 코믹 미니게임 8개 모음. 같은 코롱이 합치기, 싫은 것 박살내기, 부장님 몰래 딴짓하기, 새총으로 던지기, 실제 코스피 캔들 맞추기, 받아먹기, 탑 쌓기, 명품 오픈런을 손가락 하나로 한다. 알록달록한 만화풍. 수박게임, 아케이드, 병맛 게임.">
+<meta name="claude:search" content="하얀 강아지 코롱이가 나오는 코믹 미니게임 10개 모음. 같은 코롱이 합치기, 싫은 것 박살내기, 부장님 몰래 딴짓하기, 새총으로 던지기, 실제 코스피 캔들 맞추기, 받아먹기, 탑 쌓기, 명품 오픈런, 투자법 경주, 집 보기를 손가락 하나로 한다. 알록달록한 만화풍. 수박게임, 아케이드, 병맛 게임.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%}
@@ -34,7 +34,7 @@ button{font:inherit;font-weight:700;color:#1d1836;border:0;border-radius:16px;ba
 <section id="words" hidden><form id="wf"><h2>뭘 박살낼까?</h2><p>첫 번째 말이 최종 보스가 된다</p><div id="add"><input id="wi" maxlength="10" placeholder="예: 팀장님 카톡" aria-label="부수고 싶은 말" autocomplete="off" enterkeyhint="done"><button>추가</button></div><div id="chips"></div><button type="button" id="smash">박살내러 가기!!</button><button type="button" id="shop1">도구와 꾸미기</button><button type="button" id="wb">목록으로</button><p style="font-size:14px;margin:12px 0 0">적은 말은 이 기기에 저장돼요. 자랑하기를 누르면 공유 링크에도 담겨요.</p></form></section>
 <section id="shop" hidden><div><div id="stop"><canvas id="sv" role="img" aria-label="지금 꾸민 코롱이"></canvas><div><small>모은 조각</small><b id="sc"></b></div></div><p id="sm" role="status"></p><h2>도구</h2><div id="st" class="goods"></div><h2>꾸미기</h2><div id="sh" class="goods"></div><button id="sgo">박살내러 가기!!</button><button id="sb">목록으로</button></div></section>
 <div id="over" role="dialog" aria-label="결과" hidden><div id="card"><img id="oi" src="main.webp" alt=""><div id="os"></div><div id="ol"></div><div id="ob"></div><a id="pay" href="../kolong-mall/"></a><div id="gain" hidden></div><button id="again">한 판 더!</button><div id="two"><button id="brag">자랑하기</button><button id="other">다른 게임</button></div><div id="smx" hidden><button id="words2">부술 말 바꾸기</button><button id="shop2">도구와 꾸미기</button></div></div></div>
-<script src="stat.js?v=5"></script><script src="engine.js?v=5"></script><script src="kospi.js?v=5"></script><script src="g1.js?v=5"></script><script src="gear.js?v=5"></script><script src="g2.js?v=5"></script><script src="g3.js?v=5"></script><script src="g4.js?v=5"></script>
+<script src="stat.js?v=6"></script><script src="engine.js?v=6"></script><script src="kospi.js?v=6"></script><script src="g1.js?v=6"></script><script src="gear.js?v=6"></script><script src="g2.js?v=6"></script><script src="g3.js?v=6"></script><script src="g4.js?v=6"></script><script src="invest.js?v=6"></script><script src="g5.js?v=6"></script><script src="g6.js?v=6"></script>
 <script>
 const SITE="https://dungsk.github.io/kolong-arcade/";
 $("list").onclick=e=>{const b=e.target.closest("[data-g]");if(b)b.dataset.g==="smash"&&!M.mine.length?askWords():start(b.dataset.g)};
@@ -55,7 +55,7 @@ $("brag").onclick=async()=>{const t=`코롱 오락실 「${GAMES[curId].name}」
  try{if(SITE&&navigator.share)return void await navigator.share({text:t,url:link});await navigator.clipboard.writeText(SITE?t+"\n"+link:t);$("brag").textContent="복사했어요!"}catch(x){if(x.name!=="AbortError")$("brag").textContent="캡처해 주세요"}
  setTimeout(()=>$("brag").textContent="자랑하기",1500)};
 countVisit();menu();
-if(location.hash==="#run")start("run");
+{const g=location.hash.slice(1);if(["run","race","house"].includes(g))start(g)}
 // 게임에서 쓰는 글자를 미리 받아 첫 판부터 글꼴이 바뀌어 보이지 않게 한다
 {const u=x=>typeof x==="string"?x:typeof x==="function"?x.toString():x&&typeof x==="object"?Object.values(x).map(u).join(""):"";document.fonts?.load(`800 30px ${FONT}`,[...new Set(u(GAMES)+"0123456789")].join("")).catch(()=>{})}
 requestAnimationFrame(frame);
