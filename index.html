@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>코롱 오락실</title>
-<meta name="description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 12개">
-<meta property="og:title" content="코롱 오락실"><meta property="og:description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 12개"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-arcade/"><meta property="og:image" content="https://dungsk.github.io/kolong-arcade/og.png">
+<meta name="description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 13개">
+<meta property="og:title" content="코롱 오락실"><meta property="og:description" content="싫은 것 박살내기, 부장님 몰래 딴짓하기, 코롱이 던지기. 손가락 하나로 하는 코믹 미니게임 13개"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-arcade/"><meta property="og:image" content="https://dungsk.github.io/kolong-arcade/og.png">
 <link rel="icon" href="head.webp">
-<meta name="claude:search" content="하얀 강아지 코롱이가 나오는 코믹 미니게임 12개 모음. 같은 코롱이 합치기, 싫은 것 박살내기, 부장님 몰래 딴짓하기, 새총으로 던지기, 실제 코스피 캔들 맞추기, 받아먹기, 탑 쌓기, 명품 오픈런, 투자법 경주, 집 보기, 낚시, 라면 끓이기를 손가락 하나로 한다. 알록달록한 만화풍. 수박게임, 아케이드, 병맛 게임.">
+<meta name="claude:search" content="하얀 강아지 코롱이가 나오는 코믹 미니게임 13개 모음. 같은 코롱이 합치기, 싫은 것 박살내기, 부장님 몰래 딴짓하기, 새총으로 던지기, 실제 코스피 캔들 맞추기, 받아먹기, 탑 쌓기, 명품 오픈런, 투자법 경주, 집 보기, 낚시, 라면 끓이기, 뽁뽁이를 손가락 하나로 한다. 알록달록한 만화풍. 수박게임, 아케이드, 병맛 게임.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{height:100%}
@@ -13,7 +13,7 @@ button{font:inherit;font-weight:700;color:#1d1836;border:0;border-radius:16px;ba
 #menu{max-width:560px;margin:auto;padding:22px 16px 30px}header{display:flex;align-items:center;gap:12px;margin-bottom:18px}header img{width:72px;height:72px;object-fit:contain}h1{font-size:clamp(32px,9.5vw,44px);line-height:1.1;font-weight:900;letter-spacing:-.035em;margin:0}header p{margin:4px 0 0;color:#625c7d}
 #list{display:grid;grid-template-columns:1fr 1fr;gap:12px}#list button{padding:8px;background:#fff;border-radius:22px;box-shadow:0 2px 0 #e9dcb4,0 8px 20px #b48a2a1f;display:flex;flex-direction:column;gap:10px;text-align:left}
 .pic{display:grid;place-items:center;border-radius:16px;height:112px;width:100%}.pic img{height:88px;max-width:130px;object-fit:contain}.tx{padding:0 6px 6px}.tx b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}.tx small{display:block;font-size:14px;font-weight:500;color:#625c7d;margin-top:2px}
-#list button:first-child,#list button:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}#list button:first-child .pic,#list button:last-child .pic{width:46%;flex:none}#list button:first-child b,#list button:last-child b{font-size:23px}
+#list button:first-child,#list button:last-child:nth-child(even){grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}#list button:first-child .pic,#list button:last-child:nth-child(even) .pic{width:46%;flex:none}#list button:first-child b,#list button:last-child:nth-child(even) b{font-size:23px}
 #note{font-size:13px;text-align:center;color:#6b6480;margin:20px 0 0}
 #play{height:100%;display:flex;flex-direction:column;align-items:center;background:#15122b;color:#fff;padding:6px}#bar{width:min(100%,480px);display:flex;align-items:center;gap:8px;padding-bottom:6px}#bar button{padding:4px 12px;border-radius:12px;font-size:14px;flex:none;background:#2d2850;color:#fff;min-height:44px}#how{flex:1;text-align:center;font-size:14px;line-height:1.3;color:#d6d1ee}
 #wrap{flex:1;min-height:0;width:100%;display:grid;place-items:center;container-type:size}#cv{width:min(100cqw,60cqh);aspect-ratio:3/5;border-radius:18px;touch-action:none;display:block;user-select:none;-webkit-user-select:none}
@@ -38,7 +38,7 @@ button{font:inherit;font-weight:700;color:#1d1836;border:0;border-radius:16px;ba
 <section id="shop" hidden><div><div id="stop"><canvas id="sv" role="img" aria-label="지금 꾸민 코롱이"></canvas><div><small>모은 조각</small><b id="sc"></b></div></div><p id="sm" role="status"></p><h2>도구</h2><div id="st" class="goods"></div><h2>꾸미기</h2><div id="sh" class="goods"></div><button id="sgo">박살내러 가기!!</button><button id="sb">목록으로</button></div></section>
 <section id="dex" hidden><div><header><h2>물고기 도감</h2><b id="dn"></b></header><p id="dd" role="status"></p><div id="dl"></div><button id="dgo">낚시하러 가기</button><button id="db">목록으로</button></div></section>
 <div id="over" role="dialog" aria-label="결과" hidden><div id="card"><img id="oi" src="main.webp" alt=""><div id="os"></div><div id="ol"></div><div id="ob"></div><a id="pay" href="../kolong-mall/"></a><a id="why" hidden></a><div id="gain" hidden></div><button id="again">한 판 더!</button><button id="dex1" hidden></button><div id="two"><button id="brag">자랑하기</button><button id="other">다른 게임</button></div><div id="smx" hidden><button id="words2">부술 말 바꾸기</button><button id="shop2">도구와 꾸미기</button></div></div></div>
-<script src="stat.js?v=8"></script><script src="engine.js?v=8"></script><script src="kospi.js?v=8"></script><script src="g1.js?v=8"></script><script src="gear.js?v=8"></script><script src="g2.js?v=8"></script><script src="g3.js?v=8"></script><script src="g4.js?v=8"></script><script src="invest.js?v=8"></script><script src="g5.js?v=8"></script><script src="g6.js?v=8"></script><script src="fish.js?v=8"></script><script src="g7.js?v=8"></script><script src="g8.js?v=8"></script>
+<script src="stat.js?v=9"></script><script src="engine.js?v=9"></script><script src="kospi.js?v=9"></script><script src="g1.js?v=9"></script><script src="gear.js?v=9"></script><script src="g2.js?v=9"></script><script src="g3.js?v=9"></script><script src="g4.js?v=9"></script><script src="invest.js?v=9"></script><script src="g5.js?v=9"></script><script src="g6.js?v=9"></script><script src="fish.js?v=9"></script><script src="g7.js?v=9"></script><script src="g8.js?v=9"></script><script src="g9.js?v=9"></script>
 <script>
 const SITE="https://dungsk.github.io/kolong-arcade/";
 $("list").onclick=e=>{const b=e.target.closest("[data-g]");if(b)b.dataset.g==="smash"&&!M.mine.length?askWords():start(b.dataset.g)};
@@ -59,7 +59,7 @@ $("brag").onclick=async()=>{const t=`코롱 오락실 「${GAMES[curId].name}」
  try{if(SITE&&navigator.share)return void await navigator.share({text:t,url:link});await navigator.clipboard.writeText(SITE?t+"\n"+link:t);$("brag").textContent="복사했어요!"}catch(x){if(x.name!=="AbortError")$("brag").textContent="캡처해 주세요"}
  setTimeout(()=>$("brag").textContent="자랑하기",1500)};
 countVisit();menu();
-{const g=location.hash.slice(1);if(["run","race","house","stock","fish","ramen"].includes(g))start(g)}
+{const g=location.hash.slice(1);if(["run","race","house","stock","fish","ramen","wrap"].includes(g))start(g)}
 // 게임에서 쓰는 글자를 미리 받아 첫 판부터 글꼴이 바뀌어 보이지 않게 한다
 {const u=x=>typeof x==="string"?x:typeof x==="function"?x.toString():x&&typeof x==="object"?Object.values(x).map(u).join(""):"";document.fonts?.load(`800 30px ${FONT}`,[...new Set(u(GAMES)+"0123456789")].join("")).catch(()=>{})}
 requestAnimationFrame(frame);
