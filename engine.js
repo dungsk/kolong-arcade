@@ -84,16 +84,16 @@ function showOver(){
   state="over";const G=GAMES[curId],o=over,top=best[curId]||0,nw=o.v>top,w=earn(o.v,top,G.tip?.()||0);
   if(nw){best[curId]=o.v;try{localStorage.setItem("kolong-arcade-v1",JSON.stringify(best))}catch{}}
   $("oi").src=o.img+".webp";$("os").textContent=num(o.v)+G.unit;$("ol").textContent=o.line;
-  {const sm=curId==="smash",t=sm&&G.next();$("smx").hidden=$("gain").hidden=!sm;if(sm){$("gain").textContent=`조각 +${num(G.gain)}`+(t?GEAR.c>=t.p?`. ${t.n} 살 수 있어요!`:`. ${t.n}까지 ${num(t.p-GEAR.c)}개`:"");$("shop2").className=t&&GEAR.c>=t.p?"hot":""}}{const p=WHY[curId],a=$("why");a.hidden=!p;if(p){const[k,t]=any(p);a.href="../kolong-money/"+k+".html";a.textContent=t}}$("dex1").hidden=true;G.after?.();$("pay").textContent=w.n>0?`월급 +${w.n}원 (오늘 ${w.sum}/${DAYPAY})`:"오늘 알바비는 다 벌었어요";$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
+  {const sm=curId==="smash",t=sm&&G.next();$("smx").hidden=$("gain").hidden=!sm;if(sm){$("gain").textContent=`조각 +${num(G.gain)}`+(t?GEAR.c>=t.p?`. ${t.n} 살 수 있어요!`:`. ${t.n}까지 ${num(t.p-GEAR.c)}개`:"");$("shop2").className=t&&GEAR.c>=t.p?"hot":""}}{const p=WHY[curId],a=$("why");a.hidden=!p;if(p){const[k,t]=any(p);a.href="../kolong-money/"+k+".html";a.textContent=t}}$("dex1").hidden=true;G.after?.();jobOver(curId,o.v);$("pay").textContent=w.n>0?`월급 +${w.n}원 (오늘 ${w.sum}/${DAYPAY})`:"오늘 알바비는 다 벌었어요";$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
 }
 function start(id){
   if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)}catch{}
-  ac?.resume?.();count("play-"+id);curId=id;cur=GAMES[id];over=null;parts=[];pops=[];rings=[];quake=flash=0;cur.init();state="play";
+  ac?.resume?.();count("play-"+id);curId=id;cur=GAMES[id];over=null;parts=[];pops=[];rings=[];quake=flash=0;cur.init();state="play";jobHint(id);
   $("menu").hidden=true;$("over").hidden=true;$("play").hidden=false;$("how").textContent=cur.how;fit();
 }
 function menu(){
   state="menu";cur=null;$("menu").hidden=false;$("play").hidden=true;$("over").hidden=true;
-  $("list").innerHTML=Object.entries(GAMES).filter(x=>!x[1].hide).map(([k,G])=>`<button data-g="${k}"><span class="pic" style="background:${G.col}"><img src="${G.img}.webp" alt=""></span><span class="tx"><b>${G.name}</b><small>${best[k]?"최고 "+num(best[k])+G.unit:G.sub}</small></span></button>`).join("");
+  jobMenu();$("list").innerHTML=Object.entries(GAMES).filter(x=>!x[1].hide).map(([k,G])=>`<button data-g="${k}"><span class="pic" style="background:${G.col}"><img src="${G.img}.webp" alt=""></span><span class="tx"><b>${G.name}</b><small>${best[k]?"최고 "+num(best[k])+G.unit:G.sub}</small></span></button>`).join("");
 }
 let last=performance.now();
 function frame(now){

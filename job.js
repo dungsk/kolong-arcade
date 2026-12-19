@@ -1,0 +1,27 @@
+// 오늘의 알바: 날짜로 정해지는 세 가지 일과 직급. 화면을 모르는 순수한 계산이라 node로 시험한다 (tests/job.test.mjs).
+const JOB=(()=>{
+// 게임마다 [보통 목표, 특근 목표, 전단지 문구]. 목표는 봇으로 여러 판 돌려 본 점수에서 골랐다
+const LIST={
+ merge:[1000,2500,"떡집 새벽 근무"],smash:[1200,1700,"철거 현장 보조"],sneak:[300,700,"자리만 지키면 됨"],fling:[250,450,"코롱이 배송 기사"],stock:[100,130,"남의 돈 굴리기"],
+ fat:[250,500,"시식 담당"],tower:[5,9,"이삿짐 쌓기"],run:[280,340,"대신 줄 서기"],race:[100,120,"강아지 조련사"],house:[100,170,"집 봐 주는 강아지"],fish:[300,800,"통통배 선원"],ramen:[700,1800,"라면집 주방"],wrap:[1800,4000,"포장재 검수"]};
+const RANKS=[[0,"백수"],[1,"알바생"],[6,"인턴"],[15,"사원"],[30,"대리"],[50,"과장"],[80,"부장"],[120,"사장"]];
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const IDS=Object.keys(LIST),PER=3,SPAN=Math.floor(IDS.length/PER);
+// SPAN일마다 게임을 새로 섞어 셋씩 나눈다. 그래서 그 안에서는 같은 일이 두 번 나오지 않는다
+function of(date){
+  const n=Math.round(Date.parse(date+"T00:00:00Z")/864e5),k=Math.floor(n/SPAN),r=rng(k),a=[...IDS];
+  for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
+  return a.slice((n-k*SPAN)*PER,(n-k*SPAN)*PER+PER).map((id,i)=>({id,no:i+1,hard:i===PER-1,goal:LIST[id][i===PER-1?1:0],say:LIST[id][2]}));
+}
+function rank(n){let i=RANKS.length-1;while(RANKS[i][0]>n)i--;const up=RANKS[i+1];return{name:RANKS[i][1],next:up?up[1]:"",left:up?up[0]-n:0}}
+// s: {n: 지금까지 끝낸 일, days: {날짜: [끝낸 번호]}}. 한 판이 끝날 때마다 부른다
+const doneOn=(s,date)=>s?.days?.[date]||[];
+function settle(s,date,id,v){
+  const j=of(date).find(j=>j.id===id),had=doneOn(s,date);if(!j||had.includes(j.no))return null;
+  if(v<j.goal)return{job:j,short:j.goal-v};
+  const n=(s?.n||0)+1,days={...s?.days,[date]:[...had,j.no]};for(const k of Object.keys(days).sort().slice(0,-14))delete days[k];
+  return{job:j,short:0,up:rank(n).name!==rank(n-1).name?rank(n).name:"",all:days[date].length===PER,s:{n,days}};
+}
+return{LIST,PER,SPAN,of,rank,doneOn,settle};
+})();
+if(typeof module!=="undefined")module.exports=JOB;
