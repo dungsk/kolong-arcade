@@ -109,6 +109,8 @@ function frame(now){
   if(quake)cx.translate(rnd(-quake,quake),rnd(-quake,quake));
   if(quake>9){const z=1+Math.min(.035,quake*.0016);cx.translate(180,300);cx.scale(z,z);cx.translate(-180,-300)}
   cur.draw();
+  // 링크로 들어오면 누를 때까지 기다린다. 그동안 시간이 가면 첫 판을 날린다
+  if(state==="ready"){cx.fillStyle="#1d1836b8";cx.fillRect(-20,-20,W+40,H+40);put(cur.img,180,236,170);txt(cur.name,180,352,38,"#ffe27a",INK,"center",330);txt(cur.how,180,398,18,"#fff",INK,"center",330);rr(90,438,180,58,29,"#6a4dff");txt("톡 눌러서 시작",180,467,21,"#fff",null)}
   for(const r of rings){const q=1-r.t;cx.globalAlpha=r.t*.8;cx.strokeStyle=r.c;cx.lineWidth=2+r.t*9;cx.beginPath();cx.arc(r.x,r.y,r.r*(.25+q*(2-q)*.9),0,7);cx.stroke()}cx.globalAlpha=1;
   for(const p of parts){const r=p.r*Math.min(1,p.t*3);cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.beginPath();
    if(p.k===0)cx.roundRect(-r/2,-r*.35,r,r*.7,1.5);else if(p.k===1)cx.arc(0,0,r*.45,0,7);else for(let i=0;i<10;i++){const a=i*.6283,q=i%2?r*.32:r*.75;cx.lineTo(Math.cos(a)*q,Math.sin(a)*q)}
@@ -119,7 +121,7 @@ function frame(now){
 }
 const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
 let held=false;
-cv.addEventListener("pointerdown",e=>{e.preventDefault();ac?.resume?.();if(state!=="play"||over)return;held=true;try{cv.setPointerCapture(e.pointerId)}catch{}cur.down?.(...at(e))});
+cv.addEventListener("pointerdown",e=>{e.preventDefault();ac?.resume?.();if(state==="ready"){state="play";return}if(state!=="play"||over)return;held=true;try{cv.setPointerCapture(e.pointerId)}catch{}cur.down?.(...at(e))});
 cv.addEventListener("pointermove",e=>{if(state==="play"&&!over)cur.move?.(...at(e))});
 const rel=e=>{if(!held)return;held=false;if(state==="play"&&!over)cur.up?.(...at(e))};
 cv.addEventListener("pointerup",rel);cv.addEventListener("pointercancel",rel);cv.addEventListener("contextmenu",e=>e.preventDefault());
