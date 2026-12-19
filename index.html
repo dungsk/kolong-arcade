@@ -26,6 +26,7 @@ button{font:inherit;font-weight:700;color:#1d1836;border:0;border-radius:16px;ba
 #sm{margin:10px 4px 0;min-height:44px;font-weight:600}#shop h2{font-size:18px;font-weight:800;margin:8px 4px}.goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.goods button{background:#fff;border:3px solid transparent;padding:6px 2px 8px}.goods canvas{display:block;width:84px;height:64px;max-width:100%;margin:auto}.goods b{display:block;font-size:14px}.goods small{font-size:13px;color:#625c7d}.goods .on{border-color:#6a4dff}.goods .on small{color:#5a3fd6}.goods .can{background:#ffe27a}.goods .can small{color:#1d1836}.goods .no canvas{opacity:.45}
 #sgo{width:100%;font-size:21px;min-height:60px;background:#e3243b;color:#fff;margin-top:18px}#sb{width:100%;margin-top:8px;background:#fff}
 #pay{display:block;margin:-6px 0 12px;padding:8px;border-radius:12px;background:#f7e6f0;color:#6d2c55;font-size:15px;font-weight:700;text-decoration:none}#pay::after{content:", 명품관 가기"}
+#why{display:block;color:#1d1836;margin:-4px 0 12px;padding:10px 12px;border-radius:12px;background:#ffe27a;font-size:16px;font-weight:700;line-height:1.35;text-decoration:none}#why::before{content:"왜 그럴까? 1분 글";display:block;font-size:13px;font-weight:600}
 #smash{width:100%;font-size:21px;min-height:62px;background:#e3243b;color:#fff}#wb{width:100%;margin-top:8px}
 @media(prefers-reduced-motion:reduce){#card{animation:none}}
 </style></head><body>
@@ -33,8 +34,8 @@ button{font:inherit;font-weight:700;color:#1d1836;border:0;border-radius:16px;ba
 <section id="play" hidden><div id="bar"><button id="home">목록</button><span id="how"></span><button id="mute">소리 끄기</button></div><div id="wrap"><canvas id="cv" aria-label="게임 화면"></canvas></div></section>
 <section id="words" hidden><form id="wf"><h2>뭘 박살낼까?</h2><p>첫 번째 말이 최종 보스가 된다</p><div id="add"><input id="wi" maxlength="10" placeholder="예: 팀장님 카톡" aria-label="부수고 싶은 말" autocomplete="off" enterkeyhint="done"><button>추가</button></div><div id="chips"></div><button type="button" id="smash">박살내러 가기!!</button><button type="button" id="shop1">도구와 꾸미기</button><button type="button" id="wb">목록으로</button><p style="font-size:14px;margin:12px 0 0">적은 말은 이 기기에 저장돼요. 자랑하기를 누르면 공유 링크에도 담겨요.</p></form></section>
 <section id="shop" hidden><div><div id="stop"><canvas id="sv" role="img" aria-label="지금 꾸민 코롱이"></canvas><div><small>모은 조각</small><b id="sc"></b></div></div><p id="sm" role="status"></p><h2>도구</h2><div id="st" class="goods"></div><h2>꾸미기</h2><div id="sh" class="goods"></div><button id="sgo">박살내러 가기!!</button><button id="sb">목록으로</button></div></section>
-<div id="over" role="dialog" aria-label="결과" hidden><div id="card"><img id="oi" src="main.webp" alt=""><div id="os"></div><div id="ol"></div><div id="ob"></div><a id="pay" href="../kolong-mall/"></a><div id="gain" hidden></div><button id="again">한 판 더!</button><div id="two"><button id="brag">자랑하기</button><button id="other">다른 게임</button></div><div id="smx" hidden><button id="words2">부술 말 바꾸기</button><button id="shop2">도구와 꾸미기</button></div></div></div>
-<script src="stat.js?v=6"></script><script src="engine.js?v=6"></script><script src="kospi.js?v=6"></script><script src="g1.js?v=6"></script><script src="gear.js?v=6"></script><script src="g2.js?v=6"></script><script src="g3.js?v=6"></script><script src="g4.js?v=6"></script><script src="invest.js?v=6"></script><script src="g5.js?v=6"></script><script src="g6.js?v=6"></script>
+<div id="over" role="dialog" aria-label="결과" hidden><div id="card"><img id="oi" src="main.webp" alt=""><div id="os"></div><div id="ol"></div><div id="ob"></div><a id="pay" href="../kolong-mall/"></a><a id="why" hidden></a><div id="gain" hidden></div><button id="again">한 판 더!</button><div id="two"><button id="brag">자랑하기</button><button id="other">다른 게임</button></div><div id="smx" hidden><button id="words2">부술 말 바꾸기</button><button id="shop2">도구와 꾸미기</button></div></div></div>
+<script src="stat.js?v=7"></script><script src="engine.js?v=7"></script><script src="kospi.js?v=7"></script><script src="g1.js?v=7"></script><script src="gear.js?v=7"></script><script src="g2.js?v=7"></script><script src="g3.js?v=7"></script><script src="g4.js?v=7"></script><script src="invest.js?v=7"></script><script src="g5.js?v=7"></script><script src="g6.js?v=7"></script>
 <script>
 const SITE="https://dungsk.github.io/kolong-arcade/";
 $("list").onclick=e=>{const b=e.target.closest("[data-g]");if(b)b.dataset.g==="smash"&&!M.mine.length?askWords():start(b.dataset.g)};
@@ -55,7 +56,7 @@ $("brag").onclick=async()=>{const t=`코롱 오락실 「${GAMES[curId].name}」
  try{if(SITE&&navigator.share)return void await navigator.share({text:t,url:link});await navigator.clipboard.writeText(SITE?t+"\n"+link:t);$("brag").textContent="복사했어요!"}catch(x){if(x.name!=="AbortError")$("brag").textContent="캡처해 주세요"}
  setTimeout(()=>$("brag").textContent="자랑하기",1500)};
 countVisit();menu();
-{const g=location.hash.slice(1);if(["run","race","house"].includes(g))start(g)}
+{const g=location.hash.slice(1);if(["run","race","house","stock"].includes(g))start(g)}
 // 게임에서 쓰는 글자를 미리 받아 첫 판부터 글꼴이 바뀌어 보이지 않게 한다
 {const u=x=>typeof x==="string"?x:typeof x==="function"?x.toString():x&&typeof x==="object"?Object.values(x).map(u).join(""):"";document.fonts?.load(`800 30px ${FONT}`,[...new Set(u(GAMES)+"0123456789")].join("")).catch(()=>{})}
 requestAnimationFrame(frame);

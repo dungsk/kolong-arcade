@@ -77,12 +77,14 @@ function earn(v,top,extra){
   try{localStorage.setItem("kolong-gamepay",JSON.stringify(s))}catch{return{n:0,sum:had}}
   return{n,sum:s[day]};
 }
+// 돈 게임은 끝난 뒤 왜 그런지 읽을 글을 하나 권한다 (kolong-money의 글 제목과 같게)
+const WHY={race:[["flat","지수는 제자리인데 2배 상품은 왜 잃었을까"],["race","투자법 여섯 개를 2,131번 경주시켰다"],["split","한 번에 살까, 나눠서 살까"]],stock:[["half","반토막이 나면 얼마나 올라야 본전일까"],["tendays","12년 중에 딱 열흘을 쉬었더니"]],house:[["papers","계약서에서 네 줄만 보자"],["movein","전입신고는 왜 이사한 날 바로 할까"],["twoyears","1년 계약서를 써도 2년 살 수 있다"]]};
 function finish(v,line,img="sulky",wait=.5){if(over)return;over={v:Math.round(v),line,img};overT=wait}
 function showOver(){
   state="over";const G=GAMES[curId],o=over,top=best[curId]||0,nw=o.v>top,w=earn(o.v,top,G.tip?.()||0);
   if(nw){best[curId]=o.v;try{localStorage.setItem("kolong-arcade-v1",JSON.stringify(best))}catch{}}
   $("oi").src=o.img+".webp";$("os").textContent=num(o.v)+G.unit;$("ol").textContent=o.line;
-  {const sm=curId==="smash",t=sm&&G.next();$("smx").hidden=$("gain").hidden=!sm;if(sm){$("gain").textContent=`조각 +${num(G.gain)}`+(t?GEAR.c>=t.p?`. ${t.n} 살 수 있어요!`:`. ${t.n}까지 ${num(t.p-GEAR.c)}개`:"");$("shop2").className=t&&GEAR.c>=t.p?"hot":""}}$("pay").textContent=w.n>0?`월급 +${w.n}원 (오늘 ${w.sum}/${DAYPAY})`:"오늘 알바비는 다 벌었어요";$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
+  {const sm=curId==="smash",t=sm&&G.next();$("smx").hidden=$("gain").hidden=!sm;if(sm){$("gain").textContent=`조각 +${num(G.gain)}`+(t?GEAR.c>=t.p?`. ${t.n} 살 수 있어요!`:`. ${t.n}까지 ${num(t.p-GEAR.c)}개`:"");$("shop2").className=t&&GEAR.c>=t.p?"hot":""}}{const p=WHY[curId],a=$("why");a.hidden=!p;if(p){const[k,t]=any(p);a.href="../kolong-money/"+k+".html";a.textContent=t}}$("pay").textContent=w.n>0?`월급 +${w.n}원 (오늘 ${w.sum}/${DAYPAY})`:"오늘 알바비는 다 벌었어요";$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
 }
 function start(id){
   if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)}catch{}
