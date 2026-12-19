@@ -56,14 +56,14 @@ GAMES.merge={sp:1.25,sub:"붙이면 커진다",name:"코롱이 합치기",how:"�
 GAMES.smash={sub:"싫은 것 15초 박살",name:"다 박살내기",how:"부수고 싶은 말을 적고 15초 동안 박살!",unit:"점",img:"surprised",col:"#ffb08a",
  BAD:["월요일","야근","회의 3시간","카드값","읽씹","김부장","알람 6시","주차 딱지","다이어트","단톡 99+","보고서_최종2","층간소음","헬스장 1년권","전 애인"],GOOD:["퇴근","월급","치킨","주말"],
  mine:[],
- init(){this.big=null;this.k={};this.t=15;this.s=0;this.c=0;this.ct=0;this.n=0;this.o=Array(9).fill(null);this.w=0;this.d={x:180,y:545,t:0};for(let i=0;i<8;i++)this.spawn()},
+ init(){this.big=null;this.k={};this.t=15;this.s=0;this.c=0;this.ct=0;this.n=0;this.zap=[];this.zt=0;this.o=Array(9).fill(null);this.w=0;this.d={x:180,y:545,t:0};for(let i=0;i<8;i++)this.spawn()},
  spot(i){return[65+i%3*115,165+(i/3|0)*118]},
  spawn(){
   const e=this.o.map((x,i)=>x?-1:i).filter(i=>i>=0);if(!e.length)return;
   const good=Math.random()<.17&&this.n>3,use=this.o.map(x=>x?.s),hp=good||this.t<5?1:any([1,1,1,2]),own=this.mine.filter(x=>!use.includes(x)),pool=good?this.GOOD:own.length&&Math.random()<.75?own:this.BAD,left=pool.filter(x=>!use.includes(x));
   if(left.length)this.o[any(e)]={s:any(left),good,hp,max:hp,age:0,hit:0,c:good?"#8ff0b0":any(["#b7c3ff","#ffd98a","#ffb3c7","#c9f1ff"])}},
  bash(x,y){
-  const g=this.big;g.n++;this.c++;this.ct=1.1;this.s+=5+Math.min(20,this.c/2|0);g.hit=.1;this.d={x,y:y+34,t:.14};shake(6+Math.min(14,g.n*.5));snd("crash",rnd(.6,1.4));burst(x,y,9,["#fff","#ffd84d",INK],380);
+  const g=this.big;g.n++;this.c++;this.ct=1.1;this.s+=Math.round((5+Math.min(20,this.c/2|0))*this.T().boss);g.hit=.1;this.d={x,y:y+34,t:.14};shake(6+Math.min(14,g.n*.5));this.hitSound();burst(x,y,9,["#fff","#ffd84d",INK],380);
   if(g.cr.length<46){const a=rnd(0,6.3);g.cr.push([x-180,y-290,x-180+Math.cos(a)*rnd(25,70),y-290+Math.sin(a)*rnd(25,70)])}
   if(g.n%8===0)pop(any(["으악!","살려줘!","항복!","잘못했어!","그만!"]),rnd(90,270),rnd(415,450),36,"#ffe27a")},
  down(x,y){
@@ -72,10 +72,10 @@ GAMES.smash={sub:"싫은 것 15초 박살",name:"다 박살내기",how:"부수�
    const o=this.o[i],[a,b]=this.spot(i);if(!o||Math.abs(x-a)>56||Math.abs(y-b)>55)continue;
    this.d={x,y:y+30,t:.16};
    if(o.good){this.o[i]=null;this.c=0;this.s=Math.max(0,this.s-50);snd("down");shake(8);pop("안 돼 그건!!",a,b,34,"#ff5d6c");return}
-   o.hp--;o.hit=.15;this.c++;this.ct=1.1;shake(4+Math.min(10,this.c*.4));snd("crash",rnd(.9,1.5));burst(x,y,6,["#fff",o.c]);
+   o.hp-=this.T().dmg;o.hit=.15;this.c++;this.ct=1.1;shake(4+Math.min(10,this.c*.4));this.hitSound();burst(x,y,6,["#fff",o.c]);
    if(o.hp<=0){this.o[i]=null;this.n++;this.k[o.s]=(this.k[o.s]||0)+1;this.s+=10*o.max+Math.min(this.c,30);burst(a,b,22,["#fff",o.c,INK,"#ffe27a"],420);
-    pop(any(["와장창!","퍽!","콰직!","꺼져!","시원~","빠직!"]),a,b,30+Math.min(14,this.c*.5),"#ffe27a")}
-   if(this.c%10===0)this.boom()
+    pop(any(this.T().say),a,b-(GEAR.tool==="fist"?0:62),30+Math.min(14,this.c*.5),"#ffe27a")}
+   this.splash(i,x,y);if(this.c%10===0)this.boom()
    return}
   this.c=0},
  boom(){
@@ -83,9 +83,9 @@ GAMES.smash={sub:"싫은 것 15초 박살",name:"다 박살내기",how:"부수�
   this.s+=n*25;flash=1;shake(18);snd("crash",.5);snd("up",1.2);pop(this.c+"콤보! 싹쓸이!!",180,290,44,"#ffe27a");for(let i=0;i<5;i++)this.spawn()},
  tick(dt){
   const p=this.t;this.t-=dt;if(p>5&&this.t<=5){flash=1;shake(12);pops=[];pop("최종 보스!!!",180,120,52,"#ffe27a");snd("down",.6);this.o.fill(null);this.big={s:this.mine[0]||any(this.BAD),n:0,hit:0,cr:[],z:0}}
-  this.ct-=dt;if(this.ct<0)this.c=0;this.d.t-=dt;if(this.big){this.big.z+=dt;this.big.hit-=dt}else if((this.w-=dt)<0){this.spawn();this.w=rnd(.05,.13)}
+  this.ct-=dt;if(this.ct<0)this.c=0;this.d.t-=dt;this.zt-=dt;if(this.big){this.big.z+=dt;this.big.hit-=dt}else if((this.w-=dt)<0){this.spawn();this.w=rnd(.05,.13)}
   this.o.forEach((o,i)=>{if(!o)return;o.age+=dt;o.hit-=dt;if(o.good&&o.age>1.5)this.o[i]=null});
-  if(this.t<=0){const g=this.big,w=g.s,n=g.n+(this.k[w]||0);g.dead=1;flash=1;shake(24);snd("crash",.4);snd("crash",.7);for(let i=0;i<6;i++)burst(rnd(60,300),rnd(170,410),26,["#fff","#ffd84d",INK,"#ff8fb1"],520);pop("박살!!!!!",180,290,66,"#ffe27a");this.word=w;finish(this.s,n?`“${w}” ${n}번 박살`:`“${w}”이(가) 비웃고 있다`,n>15?"hearts":"sulky",.8)}},
+  if(this.t<=0){const g=this.big,w=g.s,n=g.n+(this.k[w]||0);g.dead=1;flash=1;shake(24);snd("crash",.4);snd("crash",.7);for(let i=0;i<6;i++)burst(rnd(60,300),rnd(170,410),26,["#fff","#ffd84d",INK,"#ff8fb1"],520);pop("박살!!!!!",180,290,66,"#ffe27a");this.word=w;this.gain=this.reward();finish(this.s,n?`“${w}” ${n}번 박살`:`“${w}”이(가) 비웃고 있다`,n>15?"hearts":"sulky",.8)}},
  draw(){
   const m=this.t<5;if(m){bg("boss",()=>{const g=cx.createRadialGradient(180,290,40,180,290,420);g.addColorStop(0,"#ff7a5c");g.addColorStop(1,"#a3123a");fillBox(-20,-20,W+40,H+40,g)});cx.save();cx.translate(180,290);cx.rotate(this.t*.7);cx.fillStyle="#ffffff17";cx.beginPath();for(let i=0;i<12;i++){const a=i*.5236;cx.moveTo(0,0);cx.lineTo(Math.cos(a)*560,Math.sin(a)*560);cx.lineTo(Math.cos(a+.26)*560,Math.sin(a+.26)*560)}cx.fill();cx.restore();rr(-30,500,W+60,140,20,"#7d1030")}
   else bg("smash",()=>{fillBox(-20,-20,W+40,H+40,lg(0,500,"#8fdcff","#d8f3ff"));for(let x=-20;x<400;x+=40)fillBox(x,-20,20,520,"#ffffff24");for(let i=0;i<3;i++){const y=220+i*118;rr(6,y+9,348,7,3,"#1d183622");rr(4,y,352,11,5,lg(y,y+11,"#ffd9a3","#d99a5b"))}fillBox(-20,495,W+40,130,lg(495,620,"#e8ad70","#c98549"));fillBox(-20,495,W+40,6,"#ffe0b0")});
@@ -102,7 +102,7 @@ GAMES.smash={sub:"싫은 것 15초 박살",name:"다 박살내기",how:"부수�
    const z=76;ball(-38,42,15,"#fff");ball(38,42,15,"#fff");ball(-35,45,5,INK,0);ball(35,45,5,INK,0);
    cx.strokeStyle=INK;cx.lineWidth=8;cx.beginPath();cx.moveTo(-62,18);cx.lineTo(-24,30);cx.moveTo(62,18);cx.lineTo(24,30);cx.stroke();cx.beginPath();if(g.n>12)cx.arc(0,96,17,Math.PI,0);else cx.arc(0,72,17,0,Math.PI);cx.stroke();
    cx.lineWidth=4;cx.beginPath();for(const l of g.cr){cx.moveTo(l[0],l[1]);cx.lineTo(l[2],l[3])}cx.stroke();txt(g.s,0,-44,z,"#fff",INK,"center",284);cx.restore();txt("마구 두드려!!",180,470,30,"#ffe27a")}
-  const h=this.d.t>0;put(h?"surprised":m?"sulky":"head",h?this.d.x:180,h?this.d.y:545+Math.sin(this.t*9)*3,h?112:m?120:100,h?rnd(-.3,.3):0)}};
+  this.kolong(m)}};
 
 // 3. 몰래 딴짓하기
 GAMES.sneak={sp:1.12,sub:"김부장 몰래 놀기",name:"몰래 딴짓하기",how:"꾹 눌러 놀기. 김부장이 보면 손 떼기!",unit:"점",img:"mung",col:"#b7c3ff",

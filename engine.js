@@ -60,7 +60,7 @@ function snd(k,p=1){
       d[i]=k==="crash"?(Math.random()*2-1)*f*f:(((q*(78-q*70))%1)*2-1+(Math.random()-.5)*.5)*f*(.6+.4*Math.sin(q*95))}
     const s=ac.createBufferSource();s.buffer=b;s.playbackRate.value=p;o.gain.value=.32;s.connect(o);s.start();return;
   }
-  const[f0,f1,len,ty]={pop:[300,760,.13,"sine"],boing:[170,520,.28,"triangle"],up:[440,990,.3,"square"],down:[420,90,.55,"sawtooth"],tick:[900,901,.04,"square"],warn:[240,200,.18,"square"]}[k],s=ac.createOscillator();
+  const[f0,f1,len,ty]={pop:[300,760,.13,"sine"],boing:[170,520,.28,"triangle"],up:[440,990,.3,"square"],down:[420,90,.55,"sawtooth"],tick:[900,901,.04,"square"],warn:[240,200,.18,"square"],clang:[1320,1180,.32,"triangle"],zap:[1900,130,.16,"sawtooth"]}[k],s=ac.createOscillator();
   s.type=ty;s.frequency.setValueAtTime(f0*p,t);s.frequency.exponentialRampToValueAtTime(f1*p,t+len);
   o.gain.setValueAtTime(ty==="sine"||ty==="triangle"?.28:.09,t);o.gain.exponentialRampToValueAtTime(.001,t+len);
   s.connect(o);s.start();s.stop(t+len);
@@ -72,7 +72,7 @@ function showOver(){
   state="over";const G=GAMES[curId],o=over,nw=o.v>(best[curId]||0);
   if(nw){best[curId]=o.v;try{localStorage.setItem("kolong-arcade-v1",JSON.stringify(best))}catch{}}
   $("oi").src=o.img+".webp";$("os").textContent=num(o.v)+G.unit;$("ol").textContent=o.line;
-  $("words2").hidden=curId!=="smash";$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
+  {const sm=curId==="smash",t=sm&&G.next();$("smx").hidden=$("gain").hidden=!sm;if(sm){$("gain").textContent=`조각 +${num(G.gain)}`+(t?GEAR.c>=t.p?`. ${t.n} 살 수 있어요!`:`. ${t.n}까지 ${num(t.p-GEAR.c)}개`:"");$("shop2").className=t&&GEAR.c>=t.p?"hot":""}}$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
 }
 function start(id){
   if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)}catch{}
