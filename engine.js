@@ -78,7 +78,7 @@ function earn(v,top,extra){
   return{n,sum:s[day]};
 }
 // 돈 게임은 끝난 뒤 왜 그런지 읽을 글을 하나 권한다 (kolong-money의 글 제목과 같게)
-const WHY={fat:[["jar","적금 계산기: 5% 적금 이자는 붕어빵 몇 마리일까"]],tower:[["apt","청약 가점 계산기: 84층 아파트에서 나는 몇 층일까"]],sneak:[["quit","사표 계산기: 지금 그만두면 며칠 버틸 수 있을까"]],can:[["can","깡통 계산기: 내 전세 보증금은 돌려받을 수 있을까"],["papers","계약서에서 네 줄만 보자"],["movein","전입신고는 왜 이사한 날 바로 할까"],["rent","전세랑 월세, 뭐가 싼지 한 달 값으로 재 보자"]],pay:[["leak","줄줄 계산기: 내 월급은 1년에 얼마나 샐까"],["grow","첫 10년은 원래 심심하다"]],race:[["flat","지수는 제자리인데 2배 상품은 왜 잃었을까"],["race","투자법 여섯 개를 2,131번 경주시켰다"],["split","한 번에 살까, 나눠서 살까"],["grow","첫 10년은 원래 심심하다"],["fee","한 해 1%가 30년이면 26%"]],stock:[["half","반토막이 나면 얼마나 올라야 본전일까"],["tendays","12년 중에 딱 열흘을 쉬었더니"],["double","72를 이자로 나누면"]],house:[["papers","계약서에서 네 줄만 보자"],["movein","전입신고는 왜 이사한 날 바로 할까"],["twoyears","1년 계약서를 써도 2년 살 수 있다"],["rent","전세랑 월세, 뭐가 싼지 한 달 값으로 재 보자"]]};
+const WHY={gum:[["half","반토막이 나면 얼마나 올라야 본전일까"],["tendays","12년 중에 딱 열흘을 쉬었더니"]],fat:[["jar","적금 계산기: 5% 적금 이자는 붕어빵 몇 마리일까"]],tower:[["apt","청약 가점 계산기: 84층 아파트에서 나는 몇 층일까"]],sneak:[["quit","사표 계산기: 지금 그만두면 며칠 버틸 수 있을까"]],can:[["can","깡통 계산기: 내 전세 보증금은 돌려받을 수 있을까"],["papers","계약서에서 네 줄만 보자"],["movein","전입신고는 왜 이사한 날 바로 할까"],["rent","전세랑 월세, 뭐가 싼지 한 달 값으로 재 보자"]],pay:[["leak","줄줄 계산기: 내 월급은 1년에 얼마나 샐까"],["grow","첫 10년은 원래 심심하다"]],race:[["flat","지수는 제자리인데 2배 상품은 왜 잃었을까"],["race","투자법 여섯 개를 2,131번 경주시켰다"],["split","한 번에 살까, 나눠서 살까"],["grow","첫 10년은 원래 심심하다"],["fee","한 해 1%가 30년이면 26%"]],stock:[["half","반토막이 나면 얼마나 올라야 본전일까"],["tendays","12년 중에 딱 열흘을 쉬었더니"],["double","72를 이자로 나누면"]],house:[["papers","계약서에서 네 줄만 보자"],["movein","전입신고는 왜 이사한 날 바로 할까"],["twoyears","1년 계약서를 써도 2년 살 수 있다"],["rent","전세랑 월세, 뭐가 싼지 한 달 값으로 재 보자"]]};
 function finish(v,line,img="sulky",wait=.5){if(over)return;over={v:Math.round(v),line,img};overT=wait}
 function showOver(){
   state="over";const G=GAMES[curId],o=over,top=best[curId]||0,nw=o.v>top,w=earn(o.v,top,G.tip?.()||0);
@@ -92,7 +92,7 @@ function start(id){
   $("menu").hidden=true;$("over").hidden=true;$("play").hidden=false;$("how").textContent=cur.how;fit();
 }
 // 목록의 칸. 새 게임은 여기 한 곳에 넣는다 (tests/load.test.mjs가 빠진 게임을 알려 준다)
-const SHELF=[["빵 터지는 판",["nap","subway","smash","order","stamp","sneak","fling","fat"]],["돈이 걸린 판",["can","pay","stock","race","house","run","price"]],["손이 심심할 때",["bath","merge","hair","wrap","tower"]],["느긋하게",["fish","ramen"]]];
+const SHELF=[["빵 터지는 판",["nap","subway","smash","order","stamp","sneak","fling","fat"]],["돈이 걸린 판",["gum","can","pay","stock","race","house","run","price"]],["손이 심심할 때",["bath","merge","hair","wrap","tower"]],["느긋하게",["fish","ramen"]]];
 function menu(){
   state="menu";cur=null;$("menu").hidden=false;$("play").hidden=true;$("over").hidden=true;
   jobMenu();$("list").innerHTML=SHELF.map(([name,ids])=>`<h2>${name}</h2><div class="row">`+ids.filter(k=>GAMES[k]).map(k=>[k,GAMES[k]]).map(([k,G])=>`<button data-g="${k}"><img class="pic" src="g/${k}-s.webp" alt="" width="440" height="308" loading="lazy" style="background:${G.col}"><span class="tx"><b>${G.name}</b><small>${best[k]?"최고 "+num(best[k])+G.unit:G.sub}</small></span></button>`).join("")+"</div>").join("");
