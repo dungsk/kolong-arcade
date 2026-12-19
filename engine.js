@@ -67,12 +67,22 @@ function snd(k,p=1){
 }
 let best={};try{best=JSON.parse(localStorage.getItem("kolong-arcade-v1"))||{}}catch{}
 const num=v=>Math.round(v).toLocaleString("ko-KR");
+// 월급: 명품관에서만 쓰는 돈. 판마다 조금씩, 하루 300원까지. 명품관(kolong-mall)이 열릴 때 가져간다
+const DAYPAY=300;
+function earn(v,top,extra){
+  const d=new Date(),day=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  let s={};try{s=JSON.parse(localStorage.getItem("kolong-gamepay"))||{}}catch{}
+  const had=s[day]||0,n=Math.min(DAYPAY-had,Math.round(20+60*clamp(top>0?v/top:v>0?1:0,0,1)+(v>top?20:0)+extra));
+  s[day]=had+n;for(const k of Object.keys(s).sort().slice(0,-14))delete s[k];
+  try{localStorage.setItem("kolong-gamepay",JSON.stringify(s))}catch{return{n:0,sum:had}}
+  return{n,sum:s[day]};
+}
 function finish(v,line,img="sulky",wait=.5){if(over)return;over={v:Math.round(v),line,img};overT=wait}
 function showOver(){
-  state="over";const G=GAMES[curId],o=over,nw=o.v>(best[curId]||0);
+  state="over";const G=GAMES[curId],o=over,top=best[curId]||0,nw=o.v>top,w=earn(o.v,top,G.tip?.()||0);
   if(nw){best[curId]=o.v;try{localStorage.setItem("kolong-arcade-v1",JSON.stringify(best))}catch{}}
   $("oi").src=o.img+".webp";$("os").textContent=num(o.v)+G.unit;$("ol").textContent=o.line;
-  {const sm=curId==="smash",t=sm&&G.next();$("smx").hidden=$("gain").hidden=!sm;if(sm){$("gain").textContent=`조각 +${num(G.gain)}`+(t?GEAR.c>=t.p?`. ${t.n} 살 수 있어요!`:`. ${t.n}까지 ${num(t.p-GEAR.c)}개`:"");$("shop2").className=t&&GEAR.c>=t.p?"hot":""}}$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
+  {const sm=curId==="smash",t=sm&&G.next();$("smx").hidden=$("gain").hidden=!sm;if(sm){$("gain").textContent=`조각 +${num(G.gain)}`+(t?GEAR.c>=t.p?`. ${t.n} 살 수 있어요!`:`. ${t.n}까지 ${num(t.p-GEAR.c)}개`:"");$("shop2").className=t&&GEAR.c>=t.p?"hot":""}}$("pay").textContent=w.n>0?`월급 +${w.n}원 (오늘 ${w.sum}/${DAYPAY})`:"오늘 알바비는 다 벌었어요";$("ob").className=nw?"new":"";$("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
 }
 function start(id){
   if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)}catch{}
@@ -107,7 +117,7 @@ function frame(now){
 }
 const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
 let held=false;
-cv.addEventListener("pointerdown",e=>{e.preventDefault();if(state!=="play"||over)return;held=true;try{cv.setPointerCapture(e.pointerId)}catch{}cur.down?.(...at(e))});
+cv.addEventListener("pointerdown",e=>{e.preventDefault();ac?.resume?.();if(state!=="play"||over)return;held=true;try{cv.setPointerCapture(e.pointerId)}catch{}cur.down?.(...at(e))});
 cv.addEventListener("pointermove",e=>{if(state==="play"&&!over)cur.move?.(...at(e))});
 const rel=e=>{if(!held)return;held=false;if(state==="play"&&!over)cur.up?.(...at(e))};
 cv.addEventListener("pointerup",rel);cv.addEventListener("pointercancel",rel);cv.addEventListener("contextmenu",e=>e.preventDefault());
