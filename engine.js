@@ -93,7 +93,7 @@ function start(id){
 }
 function menu(){
   state="menu";cur=null;$("menu").hidden=false;$("play").hidden=true;$("over").hidden=true;
-  $("list").innerHTML=Object.entries(GAMES).map(([k,G])=>`<button data-g="${k}"><span class="pic" style="background:${G.col}"><img src="${G.img}.webp" alt=""></span><span class="tx"><b>${G.name}</b><small>${best[k]?"최고 "+num(best[k])+G.unit:G.sub}</small></span></button>`).join("");
+  $("list").innerHTML=Object.entries(GAMES).filter(x=>!x[1].hide).map(([k,G])=>`<button data-g="${k}"><span class="pic" style="background:${G.col}"><img src="${G.img}.webp" alt=""></span><span class="tx"><b>${G.name}</b><small>${best[k]?"최고 "+num(best[k])+G.unit:G.sub}</small></span></button>`).join("");
 }
 let last=performance.now();
 function frame(now){
