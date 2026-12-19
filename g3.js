@@ -1,5 +1,5 @@
 // 6. 뚱뚱 코롱이: 먹을수록 커지고 느려진다. 너무 먹으면 풍선이 된다.
-GAMES.fat={name:"뚱뚱 코롱이",how:"좌우로 끌어 받아먹기. 당근은 살 빼기!",unit:"점",img:"love",col:"#c9f29b",
+GAMES.fat={sp:1.2,sub:"먹다가 풍선 된다",name:"뚱뚱 코롱이",how:"좌우로 끌어 받아먹기. 당근은 살 빼기!",unit:"점",img:"love",col:"#c9f29b",
  FOOD:[["치킨",10],["피자",10],["케이크",15],["개껌",8],["붕어빵",12]],BAD:["주사","목욕","야근"],
  init(){this.x=this.tx=180;this.f=1;this.s=0;this.l=3;this.z=0;this.w=.3;this.it=[];this.sq=0;this.hurt=0;this.fly=0;this.n=0},
  down(x){this.tx=x},move(x){this.tx=x},
@@ -28,7 +28,7 @@ GAMES.fat={name:"뚱뚱 코롱이",how:"좌우로 끌어 받아먹기. 당근은
   else{cx.beginPath();cx.ellipse(-4,0,25,15,0,0,7);cx.fillStyle="#d99a56";cx.fill();cx.strokeStyle=INK;cx.lineWidth=4;cx.stroke();cx.beginPath();cx.moveTo(18,0);cx.lineTo(33,-13);cx.lineTo(33,13);cx.closePath();cx.fill();cx.stroke();ball(-17,-3,2.5,INK,0)}
   if(o.c==="bad")txt(o.s,0,1,22,"#fff",null);cx.restore()},
  draw(){
-  cx.fillStyle=this.hurt>0?"#ffb3bd":"#a8e6ff";cx.fillRect(-20,-20,W+40,H+40);cx.fillStyle="#7fd08a";cx.fillRect(-20,545,W+40,90);
+  bg("fat",()=>{fillBox(-20,-20,W+40,H+40,lg(0,540,"#79d2ff","#e6f9ff"));ball(60,130,44,"#fff3b04d",0);ball(60,130,28,"#ffe27a",0);cloud(260,150,1.1);cloud(110,250,.8);cloud(320,300,.7);ball(60,610,170,"#a6e5b0",0);ball(310,640,190,"#8ad99a",0);fillBox(-20,535,W+40,90,"#fff6ee");for(let y=0;y<4;y++)for(let x=0;x<17;x++)if((x+y)%2)fillBox(x*24-20,535+y*24,24,24,"#ff8fa3");fillBox(-20,535,W+40,4,"#fff")});if(this.hurt>0){cx.globalAlpha=.4;fillBox(-20,-20,W+40,H+40,"#ff4d6d");cx.globalAlpha=1}shade(this.x,556,80*this.f);
   for(const o of this.it)this.item(o);
   let y=552-38*this.f;if(this.fly){this.fly+=.026;y-=this.fly*this.fly*260}
   const q=1+this.sq*.12;put(this.fly?"surprised":this.hurt>0?"sulky":this.f>2.2?"love":"head",this.x,y,88,this.fly?Math.sin(this.fly*7)*.3:0,this.f*q,(.55+this.f*.45)*(2-q));
@@ -36,7 +36,7 @@ GAMES.fat={name:"뚱뚱 코롱이",how:"좌우로 끌어 받아먹기. 당근은
   box(100,52,160,16,8,"#fff",3);cx.fillStyle=this.f>2.4?"#e3243b":"#ffb03d";cx.fillRect(103,55,154*clamp((this.f-1)/2,0,1),10);txt(`${num(3+this.f*4)}kg`,180,84,19)}};
 
 // 7. 탑 쌓기
-GAMES.tower={name:"코롱이 탑 쌓기",how:"흔들릴 때 톡! 위에 얹는다",unit:"마리",img:"lying",col:"#d9c2ff",
+GAMES.tower={sp:1.18,sub:"흔들흔들 톡 쌓기",name:"코롱이 탑 쌓기",how:"흔들릴 때 톡! 위에 얹는다",unit:"마리",img:"lying",col:"#d9c2ff",
  HH:54,
  init(){this.b=[{x:180,k:"head"}];this.amp=0;this.z=0;this.drop=null;this.cam=0;this.c=0;this.fall=0;this.k="mung";this.sq=0},
  sway(i){return Math.sin(this.z*1.7)*this.amp*(i+1)/this.b.length},
@@ -55,10 +55,10 @@ GAMES.tower={name:"코롱이 탑 쌓기",how:"흔들릴 때 톡! 위에 얹는�
   if(n%10===0){pop(n+"마리!!!",180,170,56,"#8ff0b0");flash=.7}
   this.k=any(["head","mung","sulky","curious","love"])},
  draw(){
-  const up=clamp(-this.cam/2200,0,1),mix=(a,b)=>Math.round(a+(b-a)*up);cx.fillStyle=`rgb(${mix(255,23)},${mix(205,16)},${mix(220,70)})`;cx.fillRect(-20,-20,W+40,H+40);
+  const up=clamp(-this.cam/2200,0,1),mix=(a,b)=>Math.round(a+(b-a)*up);fillBox(-20,-20,W+40,H+40,lg(0,H,`rgb(${mix(148,10)},${mix(160,8)},${mix(255,40)})`,`rgb(${mix(255,62)},${mix(206,40)},${mix(214,120)})`));if(up>.4){cx.globalAlpha=Math.min(1,(up-.4)*3);ball(286,120,34,"#fff3c4",0);ball(298,112,7,"#eedc9c",0);ball(276,130,5,"#eedc9c",0);cx.globalAlpha=1}if(this.cam>-900)for(let i=0;i<9;i++){const h=70+i*53%110,x=i*46-24,y=527-this.cam*.6-h;fillBox(x,y,40,h+400,i%2?"#b79be0":"#a88ad6");cx.fillStyle="#ffe9a8";for(let k=0;k<h/24-1;k++)for(const q of[8,23])if((i*3+k+q)%3)cx.fillRect(x+q,y+12+k*24,9,11)}
   if(up>.45)for(let i=0;i<32;i++){cx.globalAlpha=(up-.45)*1.8;ball((i*97)%W,((i*61-this.cam*.1)%H+H)%H,1.6+i%3*.6,"#fff",0);cx.globalAlpha=1}
-  cx.fillStyle="#fff";for(let i=0;i<7;i++){const y=((i*170-this.cam*.5)%1190+1190)%1190-200;cx.globalAlpha=1-up*.8;cx.beginPath();cx.ellipse(30+i*83%320,y,44,15,0,0,7);cx.fill()}cx.globalAlpha=1;
-  cx.save();cx.translate(0,-this.cam);cx.fillStyle="#9b7bdc";cx.fillRect(-20,527,W+40,300);
+  cx.globalAlpha=.85-up*.65;for(let i=0;i<7;i++)cloud(30+i*83%320,((i*170-this.cam*.5)%1190+1190)%1190-200,.8+i%3*.2);cx.globalAlpha=1;
+  cx.save();cx.translate(0,-this.cam);fillBox(-20,527,W+40,300,lg(527,640,"#8265cc","#5a3fa3"));fillBox(-20,527,W+40,5,"#b79cf0");
   if(this.fall)this.fall+=.016;const F=this.fall;
   this.b.forEach((o,i)=>{const y=500-i*this.HH;if(y-this.cam>H+80||y-this.cam<-80)return;const s=F?Math.sin(i*2.3):0,t=i===this.b.length-1?this.sq*.14:0;put(i<this.b.length-5&&i%3===0?"sulky":o.k,o.x+this.sway(i)+s*F*210,Math.min(y+F*F*500*(i/this.b.length),512),96,s*F*5,(1+t)*(o.w||1),1-t)});
   if(this.drop)put("surprised",this.drop.x,this.drop.y,84,0,this.lim()/47);if(F)put("surprised",this.dead.x+F*90,this.dead.y+F*F*700,84,F*8);cx.restore();
