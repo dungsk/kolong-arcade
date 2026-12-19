@@ -92,7 +92,7 @@ function start(id){
   $("menu").hidden=true;$("over").hidden=true;$("play").hidden=false;$("how").textContent=cur.how;fit();
 }
 // 목록의 칸. 새 게임은 여기 한 곳에 넣는다 (tests/load.test.mjs가 빠진 게임을 알려 준다)
-const SHELF=[["빵 터지는 판",["slice","mochi","bug","stone","rush","leave","save","nap","subway","smash","order","stamp","sneak","fling","fat"]],["돈이 걸린 판",["gum","can","pay","stock","race","house","run","price"]],["손이 심심할 때",["claw","bath","merge","hair","wrap","tower"]],["느긋하게",["fish","ramen"]]];
+const SHELF=[["빵 터지는 판",["montage","slice","mochi","bug","stone","rush","leave","save","nap","subway","smash","order","stamp","sneak","fling","fat"]],["돈이 걸린 판",["gum","can","pay","stock","race","house","run","price"]],["손이 심심할 때",["claw","bath","merge","hair","wrap","tower"]],["느긋하게",["fish","ramen"]]];
 function menu(){
   state="menu";cur=null;$("menu").hidden=false;$("play").hidden=true;$("over").hidden=true;
   jobMenu();{const ids=SHELF.flatMap(s=>s[1]).filter(k=>GAMES[k]),n=ids.filter(k=>k in best).length;$("ap").textContent=n<ids.length?`안 해 본 게임 ${ids.length-n}개 중에서`:`${ids.length}개 다 해 봤네요. 그래도 한 판`;$("ai").src="g/"+JOB.any(ids,best,curId,Math.random())+"-s.webp"}$("list").innerHTML=SHELF.map(([name,ids])=>`<h2>${name}</h2><div class="row">`+ids.filter(k=>GAMES[k]).map(k=>[k,GAMES[k]]).map(([k,G])=>`<button data-g="${k}"><img class="pic" src="g/${k}-s.webp" alt="" width="440" height="308" loading="lazy" style="background:${G.col}"><span class="tx"><b>${G.name}</b><small>${best[k]?"최고 "+num(best[k])+G.unit:G.sub}</small></span></button>`).join("")+"</div>").join("");
