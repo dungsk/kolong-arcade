@@ -2,7 +2,7 @@
 const W=360,H=600,INK="#17132b",cv=document.getElementById("cv"),cx=cv.getContext("2d"),IMG={};
 for(const n of["main","hearts","curious","love","lying","surprised","walk","sulky","mung","head"]){IMG[n]=new Image();IMG[n].src=n+".webp"}
 const GAMES={},$=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),any=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-let cur=null,curId="",state="menu",parts=[],pops=[],quake=0,flash=0,ac=null,mute=false,over=null,overT=0;
+let cur=null,curId="",state="menu",parts=[],pops=[],quake=0,flash=0,ac=null,mute=false,over=null,overT=0,overAt=0;
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function fit(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
 function put(n,x,y,w,rot=0,sx=1,sy=1){
@@ -36,16 +36,16 @@ function snd(k,p=1){
 }
 let best={};try{best=JSON.parse(localStorage.getItem("kolong-arcade-v1"))||{}}catch{}
 const num=v=>Math.round(v).toLocaleString("ko-KR");
-function finish(v,line,img="sulky",wait=1.1){if(over)return;over={v:Math.round(v),line,img};overT=wait}
+function finish(v,line,img="sulky",wait=.5){if(over)return;over={v:Math.round(v),line,img};overT=wait}
 function showOver(){
   state="over";const G=GAMES[curId],o=over,nw=o.v>(best[curId]||0);
   if(nw){best[curId]=o.v;try{localStorage.setItem("kolong-arcade-v1",JSON.stringify(best))}catch{}}
   $("oi").src=o.img+".webp";$("os").textContent=num(o.v)+G.unit;$("ol").textContent=o.line;
-  $("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;$("over").hidden=false;$("again").focus({preventScroll:true});
+  $("ob").textContent=nw?"최고 기록!!":`최고 ${num(best[curId]||0)}${G.unit}`;overAt=performance.now();if(nw)snd("up",1.3);$("over").hidden=false;$("again").focus({preventScroll:true});
 }
 function start(id){
   if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)}catch{}
-  ac?.resume?.();curId=id;cur=GAMES[id];over=null;parts=[];pops=[];quake=flash=0;cur.init();state="play";
+  ac?.resume?.();count("play-"+id);curId=id;cur=GAMES[id];over=null;parts=[];pops=[];quake=flash=0;cur.init();state="play";
   $("menu").hidden=true;$("over").hidden=true;$("play").hidden=false;$("how").textContent=cur.how;fit();
 }
 function menu(){

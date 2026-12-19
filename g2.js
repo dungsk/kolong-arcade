@@ -23,17 +23,17 @@ GAMES.fling={name:"코롱이 던지기",how:"뒤로 쭉 당겼다 놓기. 날 �
   if(o.k==="rk"){p.vy=-520;p.vx+=620;snd("up",.6);shake(16);flash=.7;s("슈우웅!!","#ff8fb1")}
   if(o.k==="bed"){p.vy=-90;p.vx*=.3;snd("down",1.6);s("포근…","#c9d1ff")}},
  tick(dt){
-  if(!this.go)return;const p=this.p;p.vy+=900*dt;p.vx=Math.min(p.vx,2400);p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.vx*dt*.011;
-  while(this.nx<p.x+1300){this.it.push({x:this.nx,k:any(["tr","tr","cat","cat","bed","rk"])});this.nx+=rnd(210,390)+Math.min(350,p.x*.012)}
+  if(!this.go)return;dt*=1.7;const p=this.p;p.vy+=900*dt;p.vx=Math.min(p.vx,2400);p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.vx*dt*.011;
+  while(this.nx<p.x+1300){this.it.push({x:this.nx,k:any(["tr","tr","cat","cat","bed","rk"])});this.nx+=rnd(150,290)+Math.min(350,p.x*.012)}
   this.it=this.it.filter(o=>o.x>p.x-400);
   if(p.y>=472){
    p.y=472;const o=this.it.find(o=>!o.u&&Math.abs(o.x-p.x)<44);
    if(o)this.hit(o);
    else if(p.vy>130){snd("boing",.7);p.vy*=-.55;p.vx*=.8+this.sv.s*.012;burst(p.x-this.cam,480,5,["#fff","#7fd08a"],120)}
-   else{p.vy=0;p.vx*=Math.pow(.12,dt)}}
+   else{p.vy=0;p.vx*=Math.pow(.05,dt)}}
   this.far=Math.max(this.far,(p.x-100)/30);for(const q of this.puff){q.t-=dt*1.4;q.r+=dt*22}this.puff=this.puff.filter(q=>q.t>0);
   this.cam=Math.max(0,p.x-120);this.cy=Math.min(0,p.y-190);
-  if(p.y>=471&&Math.abs(p.vx)<35){this.slow+=dt;if(this.slow>.45){const m=this.far;this.sv.c+=Math.round(m);this.save();pop("뼈다귀 +"+num(m),180,250,36,"#ffe27a");finish(m,m>=600?"대기권에서 연락이 왔다":m>=250?"옆 나라에서 발견됐다":m>=100?"옆 동네 마트에 떨어졌다":"코앞에 떨어졌다",m>=250?"hearts":"lying",1)}}else this.slow=0},
+  if(p.y>=471&&Math.abs(p.vx)<70){this.slow+=dt;if(this.slow>.25){const m=this.far;this.sv.c+=Math.round(m);this.save();pop("뼈다귀 +"+num(m),180,250,36,"#ffe27a");finish(m,m>=600?"대기권에서 연락이 왔다":m>=250?"옆 나라에서 발견됐다":m>=100?"옆 동네 마트에 떨어졌다":"코앞에 떨어졌다",m>=250?"hearts":"lying",.6)}}else this.slow=0},
  item(o){
   const x=o.x-this.cam,y=500-this.cy;if(x<-80||x>W+80)return;cx.save();cx.translate(x,y);
   if(o.k==="tr"){box(-38,-20,76,11,5,"#4fd08a");cx.strokeStyle=INK;cx.lineWidth=5;cx.beginPath();cx.moveTo(-28,-9);cx.lineTo(-18,0);cx.moveTo(28,-9);cx.lineTo(18,0);cx.stroke()}
@@ -45,7 +45,7 @@ GAMES.fling={name:"코롱이 던지기",how:"뒤로 쭉 당겼다 놓기. 날 �
    ball(0,-40,21,"#ffab5e");ball(-8,-42,3,INK,0);ball(8,-42,3,INK,0);ball(26,-30,11,"#e3243b")}
   cx.restore()},
  draw(){
-  const c=this.cam,cy=this.cy,p=this.p,still=this.go&&Math.abs(p.vx)<35&&p.y>470;const sp=clamp(-cy/1500,0,1),mx=(a,b)=>Math.round(a+(b-a)*sp);cx.fillStyle=`rgb(${mx(143,18)},${mx(214,12)},${mx(255,62)})`;cx.fillRect(-20,-20,W+40,H+40);
+  const c=this.cam,cy=this.cy,p=this.p,still=this.go&&Math.abs(p.vx)<70&&p.y>470;const sp=clamp(-cy/1500,0,1),mx=(a,b)=>Math.round(a+(b-a)*sp);cx.fillStyle=`rgb(${mx(143,18)},${mx(214,12)},${mx(255,62)})`;cx.fillRect(-20,-20,W+40,H+40);
   if(sp>.35){cx.globalAlpha=Math.min(1,(sp-.35)*2);for(let i=0;i<36;i++)ball(((i*97-c*.05)%W+W)%W,((i*61-cy*.08)%H+H)%H,1.5+i%3*.6,"#fff",0);cx.globalAlpha=1}
   for(let i=0;i<5;i++){const x=((i*130-c*.25)%650+650)%650-100,y=70+i*47%130-cy*.35;cx.fillStyle="#fff";cx.beginPath();cx.ellipse(x,y,42,17,0,0,7);cx.ellipse(x+18,y-13,23,18,0,0,7);cx.fill()}
   for(let i=0;i<5;i++)ball(((i*150-c*.5)%750+750)%750-130,540-cy*.7,105,"#a7e39a",0);
@@ -67,43 +67,48 @@ GAMES.fling={name:"코롱이 던지기",how:"뒤로 쭉 당겼다 놓기. 날 �
 
 try{Object.assign(GAMES.fling.sv,JSON.parse(localStorage.getItem("kolong-fling-v1")))}catch{}
 
-// 5. 주식 맞추기. 회사도 돈도 가짜다.
-GAMES.stock={name:"어깨 걸어~",how:"가짜 주식이 오를까 내릴까?",unit:"만 원",img:"curious",col:"#ffe27a",
- CO:["개껌전자","떡상제약","멍멍항공","존버건설","코롱우주","아몰랑식품","물린제과","가즈아중공업"],
- UP:["대표가 무릎을 탁 쳤다","신제품: 안 짖는 개껌","본사 구내식당에 랍스터","김부장이 팔자마자","우주에서 주문이 왔다","할머니가 “이건 된다”"],
- DN:["대표가 연락이 안 된다","김부장이 전 재산을 넣었다","“이번엔 다르다”고 발표","본사 앞에 이삿짐 트럭","옆집 아저씨가 강력 추천","사장님이 점을 보러 갔다"],
+// 5. 주식 맞추기. 캔들은 실제 코스피 일봉(kospi.js), 돈은 가짜다.
+GAMES.stock={name:"어깨 걸어~",how:"실제 코스피 캔들! 5일 뒤 오를까 내릴까?",unit:"만 원",img:"curious",col:"#ffe27a",
+ N:30,F:5,
+ UP:["무조건 오른다!","지금이 바닥이야!","나 어제 샀어!","대출 받았다!"],DN:["난 다 팔았다!","이제 끝났어!","더 떨어진다!","도망쳐!"],
  ST:[["발톱",.1],["어깨",.5],["영혼",1]],
- init(){this.m=100;this.r=0;this.k=1;this.lost=[];this.deal()},
+ init(){this.m=100;this.r=0;this.k=1;this.st=0;this.lost=[];this.deal()},
  deal(){
-  this.r++;const u=this.hint=Math.random()<.5;this.co=any(this.CO);this.news=any(u?this.UP:this.DN);this.rise=Math.random()<.7?u:!u;this.ph="pick";this.t=0;
-  const e=(this.rise?1:-1)*rnd(28,95),n=110;this.path=[];let v=0;
-  for(let i=0;i<=n;i++){const q=i/n;v=(v+rnd(-9,9))*.93;this.path.push((q>.82?e*(q-.82)/.18:-e*.55*Math.sin(q/.82*Math.PI))+v*(1-q))}},
+  this.r++;this.rise=Math.random()<.5;let i,c;
+  do{i=this.N-1+(Math.random()*(KOSPI.length-this.N-this.F+1)|0);c=KOSPI[i+this.F][4]/KOSPI[i][4]-1}while(Math.abs(c)<.01||c>0!==this.rise);
+  this.i=i;this.c=c;this.bars=KOSPI.slice(i-this.N+1,i+this.F+1);const kim=Math.random()<.3?this.rise:!this.rise;this.hint=!kim;this.say=any(kim?this.UP:this.DN);this.ph="pick";this.t=0;this.n=this.N},
+ day(d){const s=String(d);return s.slice(0,4)+"."+s.slice(4,6)+"."+s.slice(6)},
  down(x,y){
   if(this.ph==="pick"){
    if(y>398&&y<460){this.k=clamp((x-12)/114|0,0,2);snd("tick")}
-   if(y>470&&y<564){this.bet=x<180;this.stake=Math.max(1,Math.round(this.m*this.ST[this.k][1]));this.ph="run";this.t=0;pop(this.ST[this.k][0]+(this.k===2?" 걸어!!!":" 걸어~"),180,300,54,"#ffe27a");snd("up",.8);shake(6)}}
-  else if(this.ph==="done"&&this.t>.45){
-   if(this.r>=8)finish(this.m,this.m>=800?"개껌 재벌이 됐다":this.m>=100?"본전은 건졌다. 이만하면 천재":"김부장과 같이 물렸다",this.m>=100?"hearts":"sulky",.1);else this.deal()}},
+   if(y>470&&y<564){this.bet=x<180;this.stake=Math.max(1,Math.round(this.m*this.ST[this.k][1]));this.ph="run";this.t=0;pop(this.ST[this.k][0]+(this.k===2?" 걸어!!!":" 걸어~"),180,340,48,"#ffe27a");snd("up",.8);shake(6)}}
+  else if(this.ph==="done"&&this.t>.3)this.next()},
+ next(){if(this.r>=8)finish(this.m,this.m>=800?"개껌 재벌이 됐다":this.m>=100?"본전은 건졌다. 이만하면 천재":"김부장과 같이 물렸다",this.m>=100?"hearts":"sulky",.1);else this.deal()},
  tick(dt){
-  this.t+=dt;if(this.ph!=="run")return;const a=this.t/3.4;if((this.t*9|0)!==((this.t-dt)*9|0))snd("tick",.5+a);if(a<1)return;
-  const w=this.win=this.bet===this.rise;this.ph="done";this.t=0;this.m+=w?this.stake:-this.stake;
-  if(w){flash=.6;burst(180,240,40,["#ffe27a","#fff","#ff8fb1"],430);snd("up");pop(any(["떡상!!!","가즈아!!!","나는 천재다"]),180,170,48,"#ff5d6c")}
-  else{shake(18);snd("down");snd("crash",.6);const n=this.ST[this.k][0];if(!this.lost.includes(n))this.lost.push(n);pop(any(["떡락…","내 "+n+"!!!","존버할걸"]),180,170,46,"#8fb4ff")}
-  if(this.m<1)finish(0,this.k===2?"영혼까지 털렸다":"발톱까지 다 압류됐다","sulky",2)},
+  this.t+=dt;if(this.ph==="done"&&this.t>1.3)return this.next();if(this.ph!=="run")return;
+  const n=this.N+Math.min(this.F,this.t/.15|0);if(n>this.n){this.n=n;const b=this.bars[n-1],g=b[4]>=b[1];snd("pop",.7+(n-this.N)*.16);shake(3+(n-this.N)*1.5);const[x,y]=this.pt(n-1,b[4]);burst(x,y,8,[g?"#ff5d6c":"#4d8dff","#fff"],200)}
+  if(this.t<(this.F+1)*.15)return;
+  const w=this.win=this.bet===this.rise;this.ph="done";this.t=0;
+  if(w){this.st++;this.gain=Math.round(this.stake*(1+Math.min(4,this.st-1)*.25));this.m+=this.gain;flash=.6;burst(180,240,50,["#ffe27a","#fff","#ff8fb1"],470);snd("up",1+this.st*.08);pop(this.st>1?this.st+"연승!!! 보너스":any(["떡상!!!","가즈아!!!","나는 천재다"]),180,170,46,"#ffe27a")}
+  else{this.st=0;this.gain=-this.stake;this.m-=this.stake;shake(18);snd("down");snd("crash",.6);const n=this.ST[this.k][0];if(!this.lost.includes(n))this.lost.push(n);pop(any(["떡락…","내 "+n+"!!!","존버할걸"]),180,170,46,"#9cc4ff")}
+  if(this.m<1)finish(0,this.k===2?"영혼까지 털렸다":"발톱까지 다 압류됐다","sulky",.9)},
+ // 아직 안 나온 캔들로 눈금이 바뀌면 답이 새므로 보이는 캔들만으로 눈금을 잡는다
+ pt(i,v){const b=this.bars.slice(0,this.n),lo=Math.min(...b.map(q=>q[3])),hi=Math.max(...b.map(q=>q[2]));return[22+i*9.3,342-(v-lo)/(hi-lo||1)*196]},
  draw(){
-  const ph=this.ph;cx.fillStyle="#2b1f5c";cx.fillRect(-20,-20,W+40,H+40);txt(num(this.m)+"만 원",16,30,32,"#ffe27a",INK,"left");txt(`${this.r}/8`,344,30,24,"#fff",INK,"right");
-  box(12,56,336,62,12,"#fff");txt(this.co,180,74,19,"#e3243b",null);txt(this.news,180,100,18,INK,null);box(12,128,336,180,12,"#171035");
-  const n=ph==="pick"?1:ph==="run"?Math.max(1,this.path.length*Math.min(1,this.t/3.4)|0):this.path.length,v=i=>218-this.path[i]*.78;
-  cx.save();cx.beginPath();cx.rect(14,130,332,176);cx.clip();cx.strokeStyle="#4a3c8c";cx.lineWidth=2;cx.setLineDash([6,6]);cx.beginPath();cx.moveTo(12,218);cx.lineTo(348,218);cx.stroke();cx.setLineDash([]);
-  cx.strokeStyle=this.path[n-1]>=0?"#ff5d6c":"#5ea2ff";cx.lineWidth=5;cx.lineJoin="round";cx.beginPath();for(let i=0;i<n;i++)cx.lineTo(26+i*2.75,v(i));cx.stroke();cx.restore();
-  put(ph==="done"?(this.win?"hearts":"sulky"):ph==="run"?"surprised":"head",clamp(26+(n-1)*2.75,52,312),clamp(v(n-1),165,290)-18,54,ph==="run"?rnd(-.12,.12):0);
+  const ph=this.ph;cx.fillStyle="#2b1f5c";cx.fillRect(-20,-20,W+40,H+40);txt(num(this.m)+"만 원",16,30,32,"#ffe27a",INK,"left");if(this.st>1)txt(this.st+"연승",292,30,21,"#ff8fb1",INK,"right");txt(`${this.r}/8`,344,30,24,"#fff",INK,"right");
+  box(12,54,336,44,12,"#fff");txt(`김부장: “${this.say}”`,180,77,21,INK,null);box(12,106,336,250,12,"#171035");
+  cx.fillStyle="#ffffff14";cx.fillRect(22+this.N*9.3-5,110,this.F*9.3,242);if(ph==="pick")txt("?",22+(this.N+2)*9.3,230,40,"#ffe27a");
+  for(let i=0;i<this.n;i++){const b=this.bars[i],up=b[4]>=b[1],c=up?"#ff5d6c":"#4d8dff",[x,h]=this.pt(i,b[2]),l=this.pt(i,b[3])[1],o=this.pt(i,b[1])[1],e=this.pt(i,b[4])[1];
+   cx.strokeStyle=cx.fillStyle=c;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(x,h);cx.lineTo(x,l);cx.stroke();cx.fillRect(x-3.4,Math.min(o,e),6.8,Math.max(1.6,Math.abs(o-e)))}
+  const b0=this.bars[this.N-1][4],y0=this.pt(0,b0)[1];cx.strokeStyle="#ffe27a99";cx.lineWidth=1.5;cx.setLineDash([5,5]);cx.beginPath();cx.moveTo(14,y0);cx.lineTo(346,y0);cx.stroke();cx.setLineDash([]);
+  txt("코스피 "+this.bars[this.n-1][4].toLocaleString("ko-KR",{minimumFractionDigits:2}),22,122,17,"#fff",INK,"left");if(ph==="done")txt(this.day(this.bars[this.N-1][0])+"부터 5일",338,122,14,"#ffe27a",INK,"right");
   if(ph==="pick"){
-   txt("무엇을 걸까?",180,376,22);
+   txt("무엇을 걸까?",180,378,20);
    this.ST.forEach((s,i)=>{const on=i===this.k;box(12+i*114,400,108,56,12,on?"#ffe27a":"#6d5bb5");txt(s[0],66+i*114,418,23,on?INK:"#fff",null);txt("가진 돈의 "+Math.round(s[1]*100)+"%",66+i*114,442,13,on?INK:"#fff",null)});
    box(12,474,162,84,16,"#ff5d6c",5);txt("올라!",93,516,40);box(186,474,162,84,16,"#4d8dff",5);txt("내려!",267,516,40)}
-  else if(ph==="run"){txt(`${this.ST[this.k][0]} 걸고 ${this.bet?"올라":"내려"}!!!`,180,360,34,this.bet?"#ff8fa0":"#9cc4ff");put("surprised",180+rnd(-3,3),470,120)}
+  else if(ph==="run"){txt(`${this.ST[this.k][0]} 걸고 ${this.bet?"올라":"내려"}!!!`,180,390,34,this.bet?"#ff8fa0":"#9cc4ff");put("surprised",180+rnd(-3,3),485,120)}
   else{
-   cx.globalAlpha=this.m<1?.4:1;put(this.win?"hearts":"sulky",180,440,130);cx.globalAlpha=1;const pos={발톱:[138,496],어깨:[232,462],영혼:[180,392]};
-   for(const l of this.lost){const[a,b]=pos[l];cx.save();cx.translate(a,b);cx.rotate(-.18);box(-38,-14,76,28,4,"#e3243b",3);txt(l+" 압류",0,1,15,"#fff",null);cx.restore()}
-   txt((this.win?"+":"-")+num(this.stake)+"만 원",180,342,38,this.win?"#ff8fa0":"#9cc4ff");if(this.m>=1&&this.t>.45)txt(this.r>=8?"눌러서 정산":"눌러서 다음 판",180,548,25)}
-  txt("가짜 회사, 가짜 돈",180,584,14,"#c9bfff",null)}};
+   txt(`코스피 ${this.c>0?"+":""}${(this.c*100).toFixed(1)}%`,180,380,25,this.c>0?"#ff8fa0":"#9cc4ff");txt((this.gain>0?"+":"-")+num(Math.abs(this.gain))+"만 원",180,416,38,this.win?"#ffe27a":"#9cc4ff");
+   cx.globalAlpha=this.m<1?.4:1;put(this.win?"hearts":"sulky",180,500,110);cx.globalAlpha=1;const pos={발톱:[138,548],어깨:[238,512],영혼:[122,468]};
+   for(const l of this.lost){const[a,b]=pos[l];cx.save();cx.translate(a,b);cx.rotate(-.18);box(-38,-14,76,28,4,"#e3243b",3);txt(l+" 압류",0,1,15,"#fff",null);cx.restore()}}
+  txt("실제 코스피 과거 기록, 돈은 가짜. 투자 조언 아님",180,584,13,"#c9bfff",null)}};

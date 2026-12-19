@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>코롱 오락실 기록</title><link rel="icon" href="head.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffcf33;color:#17132b;font:400 17px/1.5 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{max-width:560px;margin:auto;padding:24px 16px 40px}h1{font-size:30px;margin:0 0 16px}h2{font-size:20px;margin:28px 0 8px}
+#top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}#top div{background:#fff;border:3px solid #17132b;border-radius:16px;padding:12px 8px;text-align:center}#top b{display:block;font-size:30px;line-height:1.2}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}td{padding:10px 14px;border-bottom:1px solid #e8e3d2}td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:700;min-height:48px;padding:8px 18px;border:3px solid #17132b;border-radius:14px;background:#fff;cursor:pointer}p{margin:14px 0}
+</style></head><body><main>
+<h1>코롱 오락실 기록</h1>
+<div id="top"><div><b id="visitors">…</b>방문자</div><div><b id="returned">…</b>다른 날 또 옴</div><div><b id="plays">…</b>총 판 수</div></div>
+<h2>게임별 판 수</h2><table><tbody id="games"></tbody></table>
+<h2>날짜별 방문자</h2><table><tbody id="days"></tbody></table>
+<p id="me"></p><button id="tog"></button>
+<p>기기와 브라우저 기준이라 한 사람이 휴대폰과 PC로 오면 2명으로 세요. 이 주소를 아는 사람은 누구나 볼 수 있어요.</p>
+</main><script src="stat.js"></script><script>
+const $=id=>document.getElementById(id),NAMES={smash:"다 박살내기",stock:"어깨 걸어~",fling:"코롱이 던지기",merge:"코롱이 합치기",sneak:"몰래 딴짓하기",fat:"뚱뚱 코롱이",tower:"코롱이 탑 쌓기"};
+// 아직 한 번도 안 센 항목은 404로 온다. 그 밖의 실패는 0이 아니라 "못 읽음"
+const get=async k=>{try{const r=await fetch(`${STAT}get/${NS}/${k}`,{cache:"no-store"});if(r.status===404)return 0;if(!r.ok)return null;return(await r.json()).value}catch{return null}};
+const show=v=>v===null?"못 읽음":v.toLocaleString("ko-KR"),rows=(id,a)=>$(id).replaceChildren(...a.map(x=>{const r=document.createElement("tr");for(const t of x){const c=document.createElement("td");c.textContent=t;r.append(c)}return r}));
+(async()=>{
+ for(const k of["visitors","returned"])get(k).then(v=>$(k).textContent=show(v));
+ const g=await Promise.all(Object.keys(NAMES).map(async k=>[NAMES[k],await get("play-"+k)]));
+ $("plays").textContent=g.some(x=>x[1]===null)?"못 읽음":show(g.reduce((a,x)=>a+x[1],0));rows("games",g.sort((a,b)=>b[1]-a[1]).map(([n,v])=>[n,show(v)]));
+ rows("days",await Promise.all([0,1,2,3,4,5,6].map(async i=>[kst(i)+(i?"":" (오늘)"),show(await get("day-"+kst(i)))])));
+})();
+const me=()=>{const o=localStorage.getItem("kolong-owner");$("me").textContent=o?"이 기기에서 하는 판은 세지 않아요.":"이 기기에서 하는 판도 세고 있어요.";$("tog").textContent=o?"이 기기도 세기":"내 기기는 빼기"};
+$("tog").onclick=()=>{localStorage.getItem("kolong-owner")?localStorage.removeItem("kolong-owner"):localStorage.setItem("kolong-owner","1");me()};me();
+</script></body></html>
