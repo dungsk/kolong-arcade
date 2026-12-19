@@ -78,7 +78,7 @@ function earn(v,top,extra){
   return{n,sum:s[day]};
 }
 // 돈 게임은 끝난 뒤 왜 그런지 읽을 글을 하나 권한다 (kolong-money의 글 제목과 같게)
-const WHY={race:[["flat","지수는 제자리인데 2배 상품은 왜 잃었을까"],["race","투자법 여섯 개를 2,131번 경주시켰다"],["split","한 번에 살까, 나눠서 살까"],["grow","첫 10년은 원래 심심하다"],["fee","한 해 1%가 30년이면 26%"]],stock:[["half","반토막이 나면 얼마나 올라야 본전일까"],["tendays","12년 중에 딱 열흘을 쉬었더니"],["double","72를 이자로 나누면"]],house:[["papers","계약서에서 네 줄만 보자"],["movein","전입신고는 왜 이사한 날 바로 할까"],["twoyears","1년 계약서를 써도 2년 살 수 있다"],["rent","전세랑 월세, 뭐가 싼지 한 달 값으로 재 보자"]]};
+const WHY={pay:[["leak","줄줄 계산기: 내 월급은 1년에 얼마나 샐까"],["grow","첫 10년은 원래 심심하다"]],race:[["flat","지수는 제자리인데 2배 상품은 왜 잃었을까"],["race","투자법 여섯 개를 2,131번 경주시켰다"],["split","한 번에 살까, 나눠서 살까"],["grow","첫 10년은 원래 심심하다"],["fee","한 해 1%가 30년이면 26%"]],stock:[["half","반토막이 나면 얼마나 올라야 본전일까"],["tendays","12년 중에 딱 열흘을 쉬었더니"],["double","72를 이자로 나누면"]],house:[["papers","계약서에서 네 줄만 보자"],["movein","전입신고는 왜 이사한 날 바로 할까"],["twoyears","1년 계약서를 써도 2년 살 수 있다"],["rent","전세랑 월세, 뭐가 싼지 한 달 값으로 재 보자"]]};
 function finish(v,line,img="sulky",wait=.5){if(over)return;over={v:Math.round(v),line,img};overT=wait}
 function showOver(){
   state="over";const G=GAMES[curId],o=over,top=best[curId]||0,nw=o.v>top,w=earn(o.v,top,G.tip?.()||0);
